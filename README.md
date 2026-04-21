@@ -6,6 +6,7 @@ st is a minimalist terminal emulator for X that is fast, lightweight, and highly
 
 
 to build and try just do `make` 
+
 to install just do `sudo make install`
 
 ## Source

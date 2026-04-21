@@ -85,14 +85,14 @@ char *termname = "st-256color";
 /*
  * spaces per tab
  *
- * When you are changing this value, don't forget to adapt the »it« value in
+ * When you are changing this value, don't forget to adapt the Â»itÂ« value in
  * the st.info and appropriately install the st.info in the environment where
  * you use this st version.
  *
  *	it#$tabspaces,
  *
  * Secondly make sure your kernel is not expanding tabs. When running `stty
- * -a` »tab0« should appear. You can tell the terminal to not expand tabs by
+ * -a` Â»tab0Â« should appear. You can tell the terminal to not expand tabs by
  *  running following command:
  *
  *	stty tabs
@@ -126,7 +126,7 @@ static const char *colorname[] = {
 	/* more colors can be added after 255 to use with DefaultXX */
 	"#add8e6", /* 256 -> cursor */
 	"#555555", /* 257 -> rev cursor*/
-	"#282828", /* 258 -> bg */
+	"#000000", /* 258 -> bg */
 	"#ebdbb2", /* 259 -> fg */
 };
 
@@ -143,10 +143,10 @@ unsigned int background = 258;
 
 /*
  * Default shape of cursor
- * 2: Block ("█")
+ * 2: Block ("â")
  * 4: Underline ("_")
  * 6: Bar ("|")
- * 7: Snowman ("☃")
+ * 7: Snowman ("â")
  */
 static unsigned int cursorshape = 2;
 
@@ -250,6 +250,8 @@ static Shortcut shortcuts[] = {
 	{ TERMMOD,              XK_Home,        zoomreset,      {.f =  0} },
 	{ TERMMOD,              XK_C,           clipcopy,       {.i =  0} },
 	{ TERMMOD,              XK_V,           clippaste,      {.i =  0} },
+	{ ControlMask|ShiftMask, XK_C,          clipcopy,       {.i =  0} },
+	{ ControlMask|ShiftMask, XK_V,          clippaste,      {.i =  0} },
 	{ MODKEY,               XK_c,           clipcopy,       {.i =  0} },
 	{ ShiftMask,            XK_Insert,      clippaste,      {.i =  0} },
 	{ MODKEY,               XK_v,           clippaste,      {.i =  0} },
